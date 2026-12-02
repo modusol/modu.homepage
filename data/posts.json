@@ -32,7 +32,7 @@
     "author": "홍중배",
     "date": "2026.11.10",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0010/thumbnail.png",
+    "thumbnail": "posts/img-post-0010/software-thumbnail.png",
     "link": "posts/post-0010.html"
   },
   {
@@ -68,7 +68,7 @@
     "author": "홍중배",
     "date": "2026.09.29",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0007/advanced_company.png",
+    "thumbnail": "posts/img-post-0007/advanced_company-thumbnail.png",
     "link": "posts/post-0007.html"
   },
   {
@@ -80,7 +80,7 @@
     "author": "홍중배",
     "date": "2026.09.21",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0006/schematic_required.jpeg",
+    "thumbnail": "posts/img-post-0006/schematic_required-thumbnail.jpeg",
     "link": "posts/post-0006.html"
   },
   {
@@ -92,7 +92,7 @@
     "author": "홍중배",
     "date": "2026.09.17",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0005/multiphysics-pcb.png",
+    "thumbnail": "posts/img-post-0005/multiphysics-pcb-thumbnail.png",
     "link": "posts/post-0005.html"
   },
   {
@@ -104,7 +104,7 @@
     "author": "홍중배",
     "date": "2026.09.15",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0004/complex_pcb.png",
+    "thumbnail": "posts/img-post-0004/complex_pcb-thumbnail.png",
     "link": "posts/post-0004.html"
   },
   {
@@ -116,7 +116,7 @@
     "author": "홍중배",
     "date": "2026.09.11",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0003/ai_pcb_design.png",
+    "thumbnail": "posts/img-post-0003/ai_pcb_design-thumbnail.png",
     "link": "posts/post-0003.html"
   },
   {
@@ -128,7 +128,7 @@
     "author": "홍중배",
     "date": "2026.09.04",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0002/schematic_required.png",
+    "thumbnail": "posts/img-post-0002/schematic_required-thumbnail.png",
     "link": "posts/post-0002.html"
   },
   {
@@ -140,7 +140,7 @@
     "author": "홍중배",
     "date": "2026.08.31",
     "views": "1.2K",
-    "thumbnail": "posts/img-post-0001/what_is_pcb_develop.png",
+    "thumbnail": "posts/img-post-0001/what_is_pcb_develop-thumbnail.png",
     "link": "posts/post-0001.html"
   }
 ]
