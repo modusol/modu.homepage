@@ -1,5 +1,17 @@
 [
   {
+    "id": "post-0012",
+    "category": "업계동향",
+    "categoryColor": "text-amber-400",
+    "title": "AI가 바꾸는 PCB 설계, 지금 어디까지 왔을까?",
+    "summary": "인공지능(AI)의 눈부신 발전 속도는 세상을 놀라게 하고 있습니다. 그렇다면 PCB 설계도 AI가 대신할 수 있을까요? 엔지니어가 AI에 설계를 요청하는 상황을 상상해...",
+    "author": "홍중배",
+    "date": "2026.12.02",
+    "views": "1.2K",
+    "thumbnail": "posts/img-post-0012/ai-pcb-design-thumbnail.png",
+    "link": "posts/post-0012.html"
+  },
+  {
     "id": "post-0011",
     "category": "기초지식",
     "categoryColor": "text-neonBlue-400",

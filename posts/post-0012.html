@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: 페이지 설명 -->
+    <meta name="description"
+        content="PCB 설계에 AI를 활용하는 기술의 현재와 미래를 살펴봅니다. 설계 자동화, Agentic AI, 데이터 보안과 검증, PCB Library와 설계 데이터 관리의 중요성을 소개합니다.">
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title"
+        content="AI가 바꾸는 PCB 설계, 지금 어디까지 왔을까 - 모두의 CAD">
+    <meta property="og:description"
+        content="PCB 설계에 AI를 활용하는 기술의 현재와 미래를 살펴봅니다. 설계 자동화, Agentic AI, 데이터 보안과 검증, PCB Library와 설계 데이터 관리의 중요성을 소개합니다.">
+    <meta property="og:url"
+        content="https://moducad.info/posts/post-0012.html">
+    <title>AI가 바꾸는 PCB 설계, 지금 어디까지 왔을까 - 모두의 CAD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../img/MODU_logo.png">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        techdark: { 950: '#0b0f19', 900: '#0f172a', 800: '#1e293b' },
+                        neonBlue: { 400: '#3b82f6', 500: '#1d4ed8' },
+                        neonCyan: { 400: '#22d3ee' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-techdark-950 text-slate-100 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-techdark-900/90 border-b border-slate-800 py-3 px-4 sm:px-6 sticky top-0 z-50 backdrop-blur-md
+                   after:content-[''] after:absolute after:top-full after:left-0 after:w-full after:h-8 after:bg-techdark-950">
+        <div class="max-w-4xl mx-auto grid grid-cols-[1fr_auto_1fr] items-start gap-2 sm:gap-4">
+            <!-- 이전 페이지 -->
+            <a href="#" onclick="history.back(); return false;"
+               class="justify-self-start inline-flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                <span>이전<span class="hidden sm:inline"> 페이지로</span></span>
+            </a>
+
+            <!-- 모두의 CAD 홈페이지 -->
+            <a href="../index.html" aria-label="모두의 CAD 홈페이지로 이동"
+               class="justify-self-center inline-flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium text-red-600 hover:text-white transition-colors">
+               <i class="fa-solid fa-house" aria-hidden="true"></i>
+               <span class="[-webkit-text-stroke:2px] hover:[-webkit-text-stroke:1.2px]
+                           select-none drop-shadow-[0_2px_10px_rgba(220,38,38,0.25)]">
+                  MODU
+              </span>
+            </a>
+
+            <!-- 홈페이지 기술자료 섹션 -->
+            <a href="../index.html#news"
+               class="relative top-[1px] justify-self-end text-xs sm:text-sm text-neonCyan-400 hover:text-white font-mono font-semibold tracking-tight sm:tracking-normal text-right transition-colors">
+                <span class="hidden sm:inline">MODU TECH ARTICLE</span>
+                <span class="sm:hidden">TECH ARTICLE</span>
+            </a>
+        </div>
+        <div class="absolute top-full left-0 w-full h-16
+                    bg-gradient-to-b from-techdark-950 to-transparent
+                    pointer-events-none">
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto px-4 py-12 w-full">
+        <div class="border-b border-slate-800 pb-8 mb-8">
+            <span class="py-1 rounded-full text-xs font-bold bg-neonBlue-500/10 text-amber-400 border border-neonBlue-500/30 uppercase">
+                업계동향
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-4 leading-snug">AI가 바꾸는 PCB 설계, 지금 어디까지 왔을까?</h1>
+            <p class="text-lg text-slate-400 mb-5">AI가 바꾸는 PCB 개발의 미래 — 기대와 현실, 그리고 현시점에서의 활용 범위</p>
+            <div class="flex items-center text-xs text-slate-400 space-x-4">
+                <span><i class="fa-regular fa-calendar mr-1"></i> 2026.12.02</span>
+            </div>
+        </div>
+
+
+        <article class="prose prose-invert max-w-none text-slate-300 space-y-6 text-base leading-relaxed">
+            <section>
+                <p class="text-lg sm:text-xl font-semibold text-white leading-relaxed mb-4">
+                    PCB 설계도 AI가 완전히 자동으로 할 수 있을까?
+                </p>
+                <p class="mb-4">
+                    인공지능(AI)의 눈부신 발전 속도는 세상을 놀라게 하고 있습니다.
+                    이제 AI는 단순히 질문에 답하거나 문서를 작성하는 수준을 넘어 소프트웨어를 개발하고, 복잡한 데이터를 분석하며, 여러 업무를 스스로 계획하고 실행하는 단계로 발전하고 있습니다.
+                </p>
+                <p class="mb-4">
+                    그렇다면 PCB 설계도 AI가 대신할 수 있을까요?
+                </p>
+                <p class="mb-4">
+                    예를 들어 엔지니어가 AI에 다음과 같이 요청하는 상황을 상상해 보겠습니다.
+                </p>
+                <blockquote class="mx-4 sm:mx-16 my-4 bg-slate-900/70 p-4 rounded-r-xl text-xl text-center">
+                    <strong class="text-slate-50">"이런 컨셉으로 저런 역할을 하는 회로도와 PCB Layout을 설계해 줘. "</strong>
+                </blockquote>
+                <div class="px-4">
+                    <div class="rounded-2xl overflow-hidden mb-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                        <img src="./img-post-0012/ai-pcb-design.png" alt="AI가 회로도, PCB Layout, 해석 및 BOM 작성을 연결하는 개념도" class="w-full h-auto object-contain">
+                    </div>
+                </div>
+                <p class="mb-4">
+                    AI가 이 요청을 이해하여 필요한 부품들을 선정하고 연결하여 회로도를 만들고, PCB에 배치하여 배선을 최적화하고 신호와 전원 특성을 분석한 후,
+                    BOM(Bill of Materials)까지 작성해 준다면 어떨까요?
+                </p>
+                <p class="mb-4">
+                    실제로 주요 EDA(Electronic Design Automation, 전자설계자동화) 업체들은 <strong class="text-slate-50">AI를 기존 CAD 도구와 결합</strong>하여 설계 자동화의 범위를 넓혀 가고 있습니다.
+                </p>
+                <div class="flow-root">
+                    <img src="./img-post-0012/ai-suspect.png"
+                         alt="AI 설계 지식의 신뢰성과 데이터 보안에 대한 우려"
+                         class="float-right w-36 sm:w-44 ml-4 mb-4 rounded-lg">
+
+                    <p class="mb-4">
+                        하지만 기대만큼 우려도 큽니다.
+                        <strong class="text-slate-50">
+                            AI는 전문적인 설계 지식을 충분히 갖고 있을까요? AI가 만든 결과를 신뢰할 수 있을까요?
+                            제품의 핵심 요구사항과 회사의 의사결정자료를 외부 AI 서비스에 제공해도 괜찮을까요?
+                        </strong>
+                    </p>
+                    <p class="mb-4">
+                        이 글에서는 AI가 PCB 설계와 데이터 관리에 가져올 변화와 함께, 현재의 기술적 한계와 주요 업체들의 개발 방향을 살펴보면서
+                        “AI를 얼마나 신뢰할 수 있으며, 어떤 업무부터 맡기는 것이 현실적인가?” 에 대한 현실적인 답을 찾아보고자 합니다.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    1. AI에 대한 기대만큼 아직은 우려도 큽니다
+                </h2>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    1-1. 범용 AI는 전문적인 PCB 설계를 얼마나 이해할까요?
+                </h3>
+                <p class="mb-4">
+                    ChatGPT, Claude, Gemini와 같은 범용 생성형 AI는 방대한 정보를 학습하여 질문에 답하고 정보를 새롭게 가공합니다.
+                    <strong class="text-slate-50">하지만 PCB 설계에 필요한 전문지식 중에는 인터넷에 공개되지 않은 정보가 많습니다.</strong>
+                </p>
+                <p class="mb-4">
+                    기업이 축적한 설계 경험과 실패 사례, 고객사별 설계 기준, 제조 공정의 세부 조건, 특정 제품의 검증 결과 등은 대부분 기업 내부에서만 관리됩니다.
+                </p>
+                <p class="mb-4">
+                    이러한 정보를 충분히 확보하지 못한 상태로 AI가 설계를 수행한다면 잘못된 판단을 내려 잘못된 결과를 만들어낼 수 있습니다.
+                </p>
+                <div class="px-4">
+                    <div class="rounded-2xl overflow-hidden mb-10 max-w-[640px] mx-auto border border-slate-800 bg-techdark-900/50">
+                        <img src="./img-post-0012/ai-hallucination.png" alt="AI의 할루시네이션 우려" class="w-full h-auto object-contain">
+                    </div>
+                </div>
+                <p class="mb-4">
+                    대표적인 문제가 <strong class="text-slate-50">할루시네이션(Hallucination)</strong>입니다.
+                    AI가 충분한 근거 없이 그럴듯하지만 잘못된 정보를 생성하는 현상입니다.
+                </p>
+                <p class="mb-4">
+                    <strong class="text-slate-50">특히 PCB 설계와 같은 전문적인 산업 분야</strong>에서는 문제가 더욱 복잡합니다.
+                    PCB 설계 과정에 필요한 전문지식 중에는 인터넷에 공개되지 않은 정보가 너무나 많습니다.
+                    특정 기업이 수년간 축적해온 고속신호 설계 경험, 제조 과정에서 발생한 불량 원인,
+                    설계 기준, 부품의 실제 사용 이력, 실패 사례 등은 대부분 기업 내부에서만 관리됩니다.
+                </p>
+                <p class="mb-4">
+                    AI는 그럴듯한 용어와 논리적인 설명을 사용하여 자신있게 제시하게 때문에 때문에 자세히 살펴보지 않으면 오류를 알아차리기 어려울 수도 있습니다.
+                    <strong class="text-slate-50">AI의 답변은 매우 그럴듯하지만, 기술적으로 검증되었는지는 전혀 다른 이야기입니다.</strong>
+                </p>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    1-2. 그러면, 기업 내부의 데이터라면 신뢰할 수 있을까요?
+                </h3>
+                <p class="mb-4">
+                    그렇다면 기업 내부의 데이터를 AI에 제공하면 문제가 해결될까요?
+                </p>
+                <p class="mb-4">
+                    반드시 그렇지는 않습니다.
+                    기업 내부의 설계 데이터라고 해도 <strong class="text-slate-50">부정확하거나 최신 변경 사항이 반영되지 않은 정보</strong>가 존재할 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    중요한 것은 데이터가 외부에 있느냐 내부에 있느냐가 아니라, 데이터의 출처와 정확성, 승인 상태, 변경 이력을 관리할 수 있는가입니다.
+                </p>
+                <p class="mb-4">
+                    이러한 문제를 보완하는 방법 중 하나가 <strong class="text-slate-50">RAG(Retrieval-Augmented Generation, 검색증강생성)</strong>입니다.
+                    AI가 질문을 받았을 때 기업 내부의 기술 문서나 데이터베이스를 검색하고, 해당 정보를 바탕으로 답변하도록 하는 방식입니다.
+                </p>
+                <div class="px-4">
+                    <div class="rounded-2xl overflow-hidden my-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                        <img src="./img-post-0012/rag-knowledge.png" alt="AI가 사내 설계 자료를 검색하고 검증된 근거를 활용하는 RAG 구조" class="w-full h-auto object-contain">
+                    </div>
+                </div>
+                <p class="mb-4">
+                    RAG를 활용하면 모든 전문지식을 AI에 미리 학습시켜 놓지 않아도 됩니다. 필요한 정보를 그때그때 검색하여 답변에 활용할 수 있기 때문입니다.
+                    다만 검색된 정보의 정확성과 AI의 해석 결과는 여전히 검증해야 합니다.
+                </p>
+                <p class="mb-4">
+                    결국 AI를 잘 활용하려면 AI 모델의 성능뿐 아니라 신뢰할 수 있는 설계 데이터를 확보하는 것이 중요합니다.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    2. 클라우드 AI를 사용할까, 사내에 직접 구축할까?
+                </h2>
+                <p class="mb-4">
+                    기업에서 AI 도입을 검토할 때 꼭 등장하는 질문이 있습니다.
+                </p>
+                <blockquote class="mx-4 sm:mx-16 my-4 bg-slate-900/70 p-4 rounded-r-xl text-xl text-center">
+                    <strong class="text-slate-50">
+                        "우리 회사의 설계 데이터를 외부 AI 서비스에 보내도 괜찮을까?"
+                    </strong>
+                </blockquote>
+                <p class="mb-4">
+                    PCB 설계 데이터, 그리고 연관된 자료들에는 회로도, PCB Layout, 부품 정보, 설계 규칙 등
+                    <strong class="text-slate-50">기업의 핵심 기술과 경쟁력인 지적재산(IP, Intellectual Property)</strong>이 포함되어 있기 때문입니다.
+                </p>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    2-1. 클라우드 AI와 On-premise AI
+                </h3>
+                <div class="px-4">
+                    <div class="rounded-2xl overflow-hidden my-10 max-w-[640px] mx-auto border border-slate-800 bg-techdark-900/50">
+                        <img src="./img-post-0012/cloud-vs-onprem.png" alt="클라우드 AI와 사내 AI 시스템의 구성 비교" class="w-full h-auto object-contain">
+                    </div>
+                </div>
+                <p class="mb-4">
+                    <strong class="text-slate-50">클라우드 AI</strong>는 외부 서비스 사업자가 제공하는 모델과 컴퓨팅 자원을 인터넷을 통해 사용하는 방식입니다.
+                </p>
+                <p class="mb-4">
+                    이 방식을 사용하면 초기 투자 부담이 작고 최신 AI 기술을 빠르게 활용할 수 있지만,
+                    외부 서비스와 데이터를 주고받기 때문에 보안 정책과 데이터 이용 조건을 면밀하게 확인해야 합니다.
+                </p>
+                <p class="mb-4">
+                    반면 <strong class="text-slate-50">On-premise AI</strong>는 기업 내부의 서버에서 AI 시스템을 운영하는 방식입니다.
+                </p>
+                <p class="mb-4">
+                    기업의 통제 영역 안에서 데이터를 처리할 수 있어 보안 정책을 적용하기에 유리하지만 장비 투자와 구축 기간, 운영 인력, 시스템 유지보수에 비용이 발생합니다.
+                </p>
+                <div class="mx-auto my-8 overflow-x-auto rounded-xl border border-slate-700 max-w-2xl">
+                    <table class="w-full text-sm text-center min-w-xl">
+                        <tr class="bg-slate-700 text-white font-semibold">
+                            <th class="px-4 py-2">구분</th> <th class="px-4 py-2">클라우드 AI</th> <th class="px-4 py-2">On-premise AI</th>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-2">비용 구조</td> <td class="px-4 py-2">사용량 및 계약 기반</td> <td class="px-4 py-2">초기 투자(장비, 구축비 등) 및 운영비</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-2">도입 속도</td> <td class="px-4 py-2">빠른 편</td> <td class="px-4 py-2">구축 기간 필요</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-2">최신 기술 활용</td> <td class="px-4 py-2">상대적으로 용이</td> <td class="px-4 py-2">자체 업데이트 필요</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-2">데이터 통제</td> <td class="px-4 py-2">서비스 계약·설정에 의존</td> <td class="px-4 py-2">자체 정책 적용에 유리</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-2">운영 부담</td> <td class="px-4 py-2">상대적으로 작음</td> <td class="px-4 py-2">자체 운영 인력 필요</td>
+                        </tr>
+                    </table>
+                </div>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    2-2. 사내 AI 구축에는 막대한 비용이 필요할까요?
+                </h3>
+                <p class="mb-4">
+                    ChatGPT, Claude, Gemini와 같은 대규모 범용 AI를 처음부터 개발하고 학습시키려면 막대한 컴퓨팅 자원과 전문 인력이 필요합니다.
+                    하지만 반드시 자체 모델을 처음부터 개발하고 학습시킬 필요는 없습니다.
+                </p>
+                <p class="mb-4">
+                    <strong class="text-slate-50">이미 개발된 AI 모델을 사내 서버에서 실행하고, RAG를 통해 내부 데이터베이스를 검색하거나 기존 CAD 시스템과 연결하는 방식</strong>도 가능합니다.
+                </p>
+                <p class="mb-4">
+                    이 경우 모델의 크기와 동시 사용자 수, 처리할 업무의 복잡도에 따라 비교적 작은 규모로 시작할 수도 있습니다.
+                </p>
+                <div class="flow-root">
+                    <img src="./img-post-0012/hybrid-ai.png"
+                         alt="클라우드 AI와 On-premise AI를 결합한 Hybrid AI 구성"
+                         class="float-right w-64 sm:w-80 aspect-[4/3] object-contain ml-5 mb-3 rounded-lg">
+
+                    <p class="mb-4">
+                        클라우드 AI와 On-premise를 업무에 따라 구분하는 <strong class="text-slate-50">Hybrid AI</strong>도 현실적인 선택입니다.
+                    </p>
+                    <p class="mb-4">
+                        예를 들어 공개된 Datasheet 분석이나 일반적인 기술 문서 작성에는 클라우드 AI를 활용하고, 기밀 회로도나 고객사의 설계 데이터는 사내 시스템에서 처리하는 방식입니다.
+                    </p>
+                    <p class="mb-4">
+                        처음부터 대규모 AI 시스템을 구축하기보다는 현재 적절한 AI 활용 방식을 선택하고, 필요에 따라 점차 확대해 나가는 것이 현실적인 접근 방법입니다.
+                    </p>
+                </div>
+            </section>
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    3. AI가 설계했다면, 누가 책임져야 할까요?
+                </h2>
+                <p class="mb-4">
+                    산업 현장에서 AI 기술을 활용할 때 신뢰성과 책임 문제는 또하나의 큰 장벽입니다.
+                </p>
+                <p class="mb-4">
+                    일반적인 문서 작성에서는 사소한 부분에서 오류가 있어도 문제가 크지 없지만, PCB 설계에서는 작은 오류가 제품 불량이나 심각한 품질 문제로 이어질 수 있습니다.
+                </p>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    3-1. 설계가 끝났다는 것과 설계가 제대로 된 것은 다릅니다
+                </h3>
+                <p class="mb-4">
+                    예를 들어 AI가 PCB의 부품 배치와 배선을 자동으로 완료했다고 가정하겠습니다.
+                    모든 부품이 연결되었고, 부품 간 간격이나 배선 폭 등 기본적인 설계 규칙을 확인하는 DRC(Design Rule Check)까지 오류 없이 통과했습니다.
+                </p>
+                <p class="mb-4">
+                    그렇다면 이 PCB는 정상적으로 동작할까요?
+                </p>
+                <p class="mb-4">
+                    <strong class="text-slate-50">반드시 그렇지는 않습니다.</strong>
+                    AI가 전력 소모가 큰 부품들을 좁은 공간에 배치했다면 실제 동작 중 특정 영역에 열이 집중될 수 있습니다.
+                    또한 전원 공급 경로를 적절하게 설계하지 않았다면 전압 강하나 전원 안정성 문제가 발생할 수도 있습니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/drc-vs-validation.png" alt="DRC 통과와 SI, PI, 열 및 제조성 검증의 차이" class="w-full h-auto object-contain">
+                </div>
+                <p class="mb-4">
+                    이러한 문제들은 일반적인 DRC만으로 모두 확인할 수 있는 것은 아닙니다.
+                    DRC를 통과했다는 것은 정해진 규칙을 만족했다는 의미이지, 실제 제품의 모든 동작 조건에서 문제가 없다는 것을 보장하지는 않습니다.
+                </p>
+                <p class="mb-4">
+                    따라서 AI가 생성한 설계도 기존 엔지니어가 작성한 설계와 마찬가지로 <strong class="text-slate-50">SI(Signal Integrity), PI(Power Integrity),
+                    열 해석, DFM(Design for Manufacturability)</strong> 등 제품 특성에 맞는 검증 과정을 거쳐야 합니다.
+                </p>
+                <p class="mb-4">
+                    중요한 것은 AI 로 빠르게 설계를 끝내는 것이 아니라, 완성된 설계가 실제 요구사항을 충족한다는 것을 얼마나 신뢰성 있게 검증할 수 있느냐입니다.
+                </p>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    3-2. AI가 스스로 검증까지 한다면?
+                </h3>
+                <p class="mb-4">
+                    최근 산업용 AI에서는 AI와 기존 엔지니어링 도구를 결합하는 방식이 주목받고 있습니다.
+                </p>
+                <p class="mb-4">
+                    예를 들어 AI가 PCB의 부품을 배치하고 설계한 후 DRC와 열 해석을 자동으로 실행하고, 문제가 발견되면 배치를 다시 수정하도록 구성할 수 있습니다.
+                    검증 결과가 목표 조건을 만족하지 못하면 AI가 설계를 다시 수정하고 검증을 반복하는 방식입니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/design-verify-loop.png" alt="AI 설계 변경, EDA 검증, 결과 분석, 재설계의 반복 과정" class="w-full h-auto object-contain">
+                </div>
+                <p class="mb-4">
+                    이 과정에서 AI는 작업을 계획하고 필요한 도구를 실행하며, 실제 물리적 특성의 계산과 검증은 전문 EDA 도구가 수행하는 것입니다.
+                </p>
+                <p class="mb-4">
+                    물론 이러한 시스템도 완벽하지는 않습니다. 검증 조건 자체가 잘못되었거나 중요한 항목이 검증 범위에서 누락되면 오류가 발생할 수 있습니다.
+                    따라서 <strong class="text-slate-50">AI의 작업과 검증 결과를 기록하고, 엔지니어가 검토하고 승인</strong>하는 구조가 반드시 필요합니다.
+                </p>
+                <p class="mb-4">
+                    미국 NIST의 AI 위험관리 프레임워크 역시 AI 시스템의 환각, 과도한 신뢰와 의존, 허위정보 생성의 위험성과 지속적인 관리의 중요성을 강조하고 있습니다.
+                    <sup><a href="#ref-1" class="text-cyan-400 hover:underline ml-0.5">[1]</a></sup>
+                </p>
+                <p class="mb-4">
+                    산업용 AI는 단순히 작업을 자동화하는 수준을 넘어, 수행한 작업의 근거와 검증 결과까지 설명할 수 있어야 합니다.
+                </p>
+                <p class="mb-4">
+                    AI가 설계를 수행하더라도 최종 품질과 승인에 대한 책임은 기업의 관리 체계 안에 남아 있어야 하며,
+                    <strong class="text-slate-50">PCB 설계 데이터의 변경 이력과 승인 정보를 관리하는 것은 더욱 중요해질 것입니다.</strong>
+                </p>
+            </section>
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    4. AI는 창의적인 설계도 할 수 있을까요? — 물컵과 와인잔 이야기
+                </h2>
+                <p class="mb-4">
+                    AI가 새로운 설계를 만들어 낼 수 있는지 생각해 보기 위해 간단한 예를 들어보겠습니다.
+                </p>
+                <p class="mb-4">
+                    어떤 AI 시스템이 물컵을 설계할 수 있도록 만들어졌다고 가정하겠습니다.
+                    컵의 높이, 바닥 직경, 벽의 두께, 곡률 등의 파라미터를 조절하여 다양한 형태의 물컵을 설계할 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    사용자가 "용량은 300mL이고, 바닥이 넓어 쉽게 넘어지지 않는 물컵을 설계해 줘"라고 요청하면 AI는 적절한 파라미터를 찾아 설계안을 만들 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    그런데 사용자가 새로운 요청을 합니다.
+                </p>
+                <blockquote class="mx-4 sm:mx-16 my-4 bg-slate-900/70 p-4 rounded-r-xl text-xl text-center">
+                    <strong class="text-slate-50">
+                        "이번에는 와인잔을 설계해 줘. 와인의 향, 맛, 온도를 즐길 수 있도록."
+                    </strong>
+                </blockquote>
+                <p class="mb-4">
+                    기존 물컵의 높이와 직경만 조절해서 와인잔을 만들 수 있을까요?
+                </p>
+                <p class="mb-4">
+                    일반적인 와인잔에는 와인을 담는 Bowl뿐 아니라 길다란 <strong class="text-slate-50">Stem과 Base</strong>가 있습니다.
+                    기존 설계 모델이 단순한 컵 형태만 표현하도록 구성되어 있다면 파라미터를 조정하는 것만으로 새로운 구조를 만들기는 어렵습니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[720px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/glass-design.png" alt="물컵에서 와인잔으로 변화하는 설계 구조와 파라미터의 한계" class="w-full h-auto object-contain">
+                </div>
+                <p class="mb-4">
+                    PCB 설계에서도 마찬가지입니다.
+                </p>
+                <p class="mb-4">
+                    설계 의도를 정확하게 이해하는 것, 창의적으로 새로운 구조를 생성하는 것, 생성된 설계를 기술적으로 검증하는 것은 서로 다른 능력입니다.
+                </p>
+                <p class="mb-4">
+                    AI가 과거의 회로 블록을 단순히 복사하거나 파라미터를 바꾸는 수준을 넘어, 새로운 부품과 설계 조건에 맞추어 창의적인 설계 대안을 만들고 검증할 수 있다면 설계 자동화의 범위는 훨씬 넓어질 것입니다.
+                </p>
+            </section>
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    5. 주요 EDA 업체들은 어떤 방향으로 움직이고 있을까요?
+                </h2>
+                <p class="mb-4">
+                    주요 EDA 업체들은 AI를 단순한 설계 보조 기능에 활용하는 것을 넘어, 복잡한 설계의 과정을 통합하는 기술로 발전시키고 있습니다.
+                </p>
+                <p class="text-xs text-slate-400">
+                    * 본문에 사용된 기업명 및 로고는 각 해당 기업의 상표이며, 기술 소개 및 정보 전달 목적으로 사용되었습니다.
+                </p>
+                <h3 class="text-xl font-bold text-white mt-8 mb-4">
+                    5-1. Cadence — AI 기반 PCB 설계 자동화
+                </h3>
+                <!-- Cadence -->
+                <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mt-4">
+                    <div class="shrink-0 w-36 h-24 bg-white rounded-lg p-4 flex items-center justify-center">
+                        <img src="./img-post-0012/logo-cadence.png" alt="Cadence" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="mb-4">
+                            Cadence는 2026년 7월 PCB와 첨단 패키징 설계를 위한 AuraStack AI Super Agent를 발표했습니다.
+                            <sup><a href="#ref-2" class="text-cyan-400 hover:underline ml-0.5">[2]</a></sup>
+                        </p>
+                        <p class="mb-4">
+                            이 기술은 AI를 활용하여 설계 계획, 제약조건 관리, 부품 배치, 배선, 제조성 검토, Multiphysics 해석 등의 작업을 연계하는 방향을 제시합니다.
+                        </p>
+                        <p class="mb-4">
+                            기존 PCB CAD가 엔지니어의 명령에 따라 개별 작업을 수행하는 도구에 불과했지만, 새로운 접근 방식에서는 AI가 설계 목표를 이해하고 필요한 작업들을 순서대로 계획하며 여러 도구의 실행을 조정합니다.
+                        </p>
+                        <p class="mb-4">
+                            <strong class="text-slate-50">AI가 설계 목표를 이해하고 여러 전문 도구의 작업을 조정한다는 점에서 기존의 개별 자동화 기능과 차이가 있습니다.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Siemens EDA -->
+                <h3 class="text-xl font-bold text-white mt-8 mb-4">
+                    5-2. Siemens EDA — 스스로 검증하는 AI
+                </h3>
+                <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mt-4">
+                    <div class="shrink-0 w-36 h-24 bg-white rounded-lg p-4 flex items-center justify-center">
+                        <img src="./img-post-0012/logo-siemens.png" alt="Siemens EDA" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="mb-4">
+                            Siemens EDA는 2026년 3월 Fuse EDA AI Agent를 발표하고, 7월에는 NVIDIA와 협력하여 Self-verifying Agentic AI 기술을 발전시키고 있다고 밝혔습니다.
+                            <sup><a href="#ref-3" class="text-cyan-400 hover:underline ml-0.5">[3]</a></sup>
+                        </p>
+                        <p class="mb-4">
+                            AI가 작업을 수행한 뒤 기존 EDA 검증 도구의 결과를 확인하고, 문제가 발견되면 수정하여 검증하는 것을 반복하는 것입니다.
+                            여기에서 AI는 단순히 자연어 명령을 해석하고 단순 실행하는 보조 기능을 넘어, 여러 EDA 도구의 작업을 조정하는 역할을 수행합니다.
+                        </p>
+                        <p class="mb-4">
+                            <strong class="text-slate-50">산업용 AI가 신뢰성을 확보하는 방법에 대한 방향을 확인할 수 있습니다.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Synopsys -->
+                <h3 class="text-xl font-bold text-white mt-8 mb-4">
+                    5-3. Synopsys — 반도체 설계에서 AI Agent 확대
+                </h3>
+                <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mt-4">
+                    <div class="shrink-0 w-36 h-24 bg-white rounded-lg p-4 flex items-center justify-center">
+                        <img src="./img-post-0012/logo-synopsys.png" alt="Synopsys" class="w-full h-full object-contain">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="mb-4">
+                            Synopsys 역시 AI 기술을 적극적으로 도입하고 있습니다.
+                        </p>
+                        <p class="mb-4">
+                            2026년 3월 공개한 <strong class="text-slate-50">AgentEngineer</strong> 기술로, 여러 AI Agent가 협력하여 RTL 코드 생성, 설계 규칙 검사, 테스트 벤치 구성, 검증 및 수정 과정을 수행하는 방향을 제시했습니다.
+                            <sup><a href="#ref-4" class="text-cyan-400 hover:underline ml-0.5">[4]</a></sup>
+                        </p>
+                        <p class="mb-4">
+                            이것은 주로 반도체 설계 분야의 기술로 PCB Layout 자동화와는 다소 차이가 있지만, <strong class="text-slate-50">복잡한 엔지니어링 업무를 여러 전문 AI Agent로 나누고, 기존 검증 도구와 연계하여 수행</strong>한다는 점에서 PCB 설계 분야에도 중요한 시사점을 제공합니다.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-8 py-8 rounded-xl mx-auto bg-slate-900/70 border border-slate-700 text-center">
+                    <p class="text-xl sm:text-2xl font-semibold text-white mb-0">
+                        "업계의 공통 방향은 Agentic AI"
+                    </p>
+                </div>
+                <p class="mb-4">
+                    주요 EDA 업체들의 발표를 살펴보면 공통점이 드러납니다.
+                </p>
+                <p class="mb-4">
+                    과거에는 AI를 이용하여 특정 작업을 빠르게 수행하거나 최적화하는 기능이 중심이었다면, 최근에는 여러 설계 및 검증 도구를 연결해 복잡한 업무를 수행하도록 하는 방향으로 확대되고 있습니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/agentic-ai.png" alt="AI Agent가 작업 계획을 하고 도구들을 사용하는 흐름" class="w-full h-auto object-contain">
+                </div>
+                <p class="mb-4">
+                    이를 Agentic AI라고 부릅니다. Agentic AI는 단순히 질문에 답하는 것이 아니라 목표를 이해하고,
+                    필요한 작업을 계획하며, 외부 도구를 활용해 실행하는 AI 기술을 의미합니다.
+                </p>
+                <p class="mb-4">
+                    예를 들어 엔지니어가 <strong class="text-slate-50">"이 PCB의 전원 품질을 개선해 줘"</strong>라고 요청하면
+                    AI가 설계 데이터를 분석하여 전원 Net와 Constraint를 확인하고, PI 해석 도구를 실행한 뒤,
+                    결과에 따라 개선안을 제시하거나 적용하도록 구성할 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    중요한 것은 AI가 모든 설계 지식을 습득하여 독자적으로 정보를 보유하고 있을 필요는 없다는 점입니다.
+                    이미 검증되고 발전되고 있는 도구들을 활용하면 되기 때문입니다. 이런 방향으로 범용 AI가 전문지식 부족으로 겪는 문제를 보완할 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    <strong class="text-slate-50">즉, AI가 전문적인 설계 도구를 활용하고 검증 결과를 판단하도록 만드는 방향</strong>으로 주요 EDA 업체들이 움직이고 있습니다.
+                </p>
+            </section>
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    6. PCB 설계와 데이터 관리에서는 AI를 어느 영역부터 활용할 수 있을까요?
+                </h2>
+                <p class="mb-4">
+                    AI가 PCB 전체를 완전 자동으로 설계하는 미래는 매력적이지만, 실제 현장에는 업무의 복잡도와 위험 수준에 따라 단계적으로 적용하는 것이 현실적입니다.
+                </p>
+                <div class="mx-2 sm:mx-8 my-8 overflow-x-auto rounded-xl border border-slate-700">
+                    <table class="w-full text-sm text-left min-w-[550px]">
+                        <tr class="bg-slate-700 text-white font-semibold text-center">
+                            <th class="px-4 py-3 border-r border-slate-600">활용 단계</th><th class="px-4 py-2 border-r border-slate-600">주요 적용 업무</th><th class="px-4 py-2">적용 방향</th>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-3 border-r border-slate-700">1단계: <strong class="text-slate-50">정보 검색·분석</strong></td><td class="px-4 py-2 border-r border-slate-700">Library 검색, BOM 분석, 설계 이력 검색</td><td class="px-4 py-2">우선 적용 가능</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-3 border-r border-slate-700">2단계: <strong class="text-slate-50">데이터 관리 자동화</strong></td><td class="px-4 py-2 border-r border-slate-700">부품 등록 지원, 속성 추출, 변경 검토</td><td class="px-4 py-2">승인 절차와 연계하여 적용 가능</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-3 border-r border-slate-700">3단계: <strong class="text-slate-50">부분 자동화</strong></td><td class="px-4 py-2 border-r border-slate-700">Placement, Routing, Constraint 최적화</td><td class="px-4 py-2">EDA 도구 및 검증과 연계하여 점진으로 발전</td>
+                        </tr>
+                        <tr class="border-t border-slate-800">
+                            <td class="px-4 py-3 border-r border-slate-700">4단계: <strong class="text-slate-50">자율 설계</strong></td><td class="px-4 py-2 border-r border-slate-700">설계부터 검증까지 자동 수행</td><td class="px-4 py-2">제한된 범위부터 단계적 확대</td>
+                        </tr>
+                    </table>
+                </div>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    6-1. 설계 정보 검색과 데이터 관리
+                </h3>
+                <p class="mb-4">
+                    비교적 빠르게 성과를 기대할 수 있는 분야는 PCB Library와 설계 데이터 관리입니다.
+                </p>
+                <p class="mb-4">
+                    엔지니어는 부품을 선택하거나 기존 설계를 재활용하기 위해 많은 자료를 검색하고 비교합니다.
+                    AI가 사내 Library와 설계 데이터, BOM, 설계이력, 부품 Datasheet와 과제 연관 자료들을 연결하여 검색할 수 있다면 이러한 작업의 효율성을 높일 수 있습니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[640px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/library-bom-ai.png" alt="PCB Library, BOM, Datasheet 및 설계 이력에 대한 AI 검색" class="w-full h-auto object-contain">
+                </div>
+                <p class="mb-4">
+                    예를 들어 "현재 BOM에서 단종 예정인 부품을 찾아 대체품 후보를 추천해 줘" 또는 "과거 프로젝트에서 유사한 회로 블록과 실패사례를 찾아 줘"와 같은 요청을 처리할 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    또한 신규 부품 등록 시 Datasheet에서 주요 속성을 추출하고, 기존 Library와의 중복 여부를 확인하는 등의 반복 업무에도 활용할 수 있습니다.
+                </p>
+                <p class="mb-4">
+                    다만 AI가 생성하거나 수정한 데이터는 반드시 검증 및 승인 절차가 필요합니다.
+                </p>
+                <h3 class="text-xl font-bold text-white mt-9 mb-4">
+                    6-2. 설계 자동화와 최적화
+                </h3>
+                <p class="mb-4">
+                    AI가 실제 CAD 설계 작업을 수행하는 단계에서는 기술적 난이도가 높아집니다.
+                    부품 배치나 배선을 최적화하려면 AI가 설계 데이터 내의 객체들과 연결 관계를 이해해야 하며,
+                    변경 결과가 전기적·물리적 제약조건을 만족하는지도 확인해야 합니다.
+                </p>
+                <p class="mb-4">
+                    최근에는 이러한 분야에서도 가시적인 성과가 나타나고 있습니다.
+                    미국의 Flux.ai는 브라우저 환경에서 AI와 대화하면서 회로도 작성부터 PCB 배치와 배선까지 수행할 수 있는 환경을 제공하고 있으며,
+                    국내 기업인 MODI Factory와 미국의 Quilter에서도 AI 기반 부품 배치 및 배선 자동화 기술을 선보이고 있습니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/ai-layout.png" alt="AI 기반 PCB 부품 배치 및 배선 최적화" class="w-full h-auto object-contain">
+                    <p class="text-xs text-slate-400 mt-4">
+                        * 이미지에 사용된 기업명 및 로고는 각 해당 기업의 상표이며, 기술 소개 및 정보 전달 목적으로 사용되었습니다.
+                    </p>
+                </div>
+                <p class="mb-4">
+                    이러한 사례들은 AI가 단순한 설계 보조 기능을 넘어 <strong class="text-slate-50">실제 PCB Layout 작업을 수행하는 단계로 발전</strong>하고 있음을 보여줍니다.
+                </p>
+                <p class="mb-4">
+                    다만 PCB 설계는 배선 길이, 신호 품질, 발열, 제조성 등 여러 조건을 동시에 고려해야 하는 <strong class="text-slate-50">복합적인 최적화 문제</strong>입니다.
+                    따라서 AI가 생성한 설계안도 <strong class="text-slate-50">기존 EDA 도구를 통한 검증과 엔지니어의 검토가 필요</strong>합니다.
+                </p>
+                <p class="mb-4">
+                    궁극적으로는 요구사항부터 설계와 검증까지 자동으로 수행하는 자율 설계가 목표가 될 수 있겠지만, 현재로서는 검증 가능한 작업부터 자동화 범위를 확대하는 접근이 현실적입니다.
+                </p>
+            </section>
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    7. AI 시대에는 설계 데이터 관리가 더욱 중요해집니다
+                </h2>
+                <p class="mb-4">
+                    여기에서 주목할 점이 있습니다.
+                </p>
+                <p class="mb-4">
+                    <strong class="text-slate-50">AI에게 더 많은 일을 맡길수록 설계 데이터 관리의 중요성은 오히려 커질 수 있습니다.</strong>
+                    기업 내에 수년간 축적되어 온 수백~수천 개의 PCB 설계 파일과 방대한 자료를 보유하고 있더라도,
+                    최종 승인 여부나 부품 변경 이력, 검증 결과 등을 확인할 수 없거나 분류별로 잘 정리되어 있지 않다면
+                    AI가 이 정보를 활용하기 어렵고 신뢰성 또한 보장할 수 없습니다.
+                </p>
+                <p class="mb-4">
+                    반대로 <strong class="text-slate-50">회로도, PCB Layout, Library, BOM, 설계 규칙, 검증 결과가 체계적으로 연결되어 있다면 AI의 활용 범위는 크게 넓어질 수 있습니다.</strong>
+                    예를 들어, 특정 부품을 변경할 때에 AI가 Library와 전기적 사양, BOM을 함께 확인하고, 변경의 영향을 받는 설계 영역을 찾아, 검증이 필요한 항목까지 제시할 수 있습니다.
+                </p>
+                <div class="rounded-2xl overflow-hidden my-10 max-w-[700px] mx-auto border border-slate-800 bg-techdark-900/50">
+                    <img src="./img-post-0012/design-data-management.png" alt="회로도, PCB Layout, Library, BOM, 변경 이력과 검증 정보의 연계" class="w-full h-auto object-contain">
+                </div>
+                <p class="mb-4">
+                    이를 위해서는 설계 데이터 간의 관계와 Revision, 승인 상태, 변경 이력 등이 일관되게 관리되어야 합니다.
+                </p>
+                <p class="mb-4">
+                    과거에는 PCB 설계 인프라의 수준을 평가할 때 CAD 도구의 성능과 Library 관리, 설계 프로세스의 표준화가 중요했습니다.
+                    AI 시대에는 여기에 새로운 조건이 추가됩니다.
+                </p>
+                <blockquote class="mx-4 sm:mx-16 my-8 border-l-4 border-neonCyan-400 bg-slate-900/70 p-5 rounded-r-xl text-white">
+                    <p class="mb-0 font-semibold">
+                        “AI가 설계 데이터를 올바르게 이해하고 활용할 수 있는가? 기존 EDA 도구와 연동할 수 있는가? AI가 수행한 작업과 검증 결과를 추적할 수 있는가?”
+                    </p>
+                </blockquote>
+                <p class="mb-4">
+                    이러한 역량은 향후 AI 기반 설계 자동화의 품질과 효율성을 좌우할 것입니다.
+                </p>
+                <p class="mb-4">
+                    결국 AI를 잘 활용하는 기업은 단순히 우수한 AI 모델을 도입한 기업이 아니라, AI가 신뢰할 수 있는 데이터와 도구를 활용하도록 준비된 기업일 것입니다.
+                </p>
+            </section>
+            <section>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-14 mb-5 border-l-4 border-neonBlue-400 pl-4">
+                    8. 결론 — AI가 설계를 대신하기보다, 설계하는 방식을 바꿀 것입니다
+                </h2>
+                <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-neonBlue-500/10 to-slate-900 border border-slate-700">
+                    <p class="mb-4">
+                        AI는 반복작업의 자동화를 넘어 복잡한 PCB 설계 과정을 수행하고 조정하는 기술로 발전하고 있습니다.
+                    </p>
+                    <p class="mb-4">
+                        하지만 AI가 접근할 수 있는 전문지식 부족, 할루시네이션, 데이터 보안, 구축 비용, 설계 결과의 신뢰성 등은 여전히 해결해야 할 과제입니다.
+                    </p>
+                    <p class="mb-4">
+                        AI가 모든 설계 지식을 갖출 필요는 없습니다.
+                        신뢰할 수 있는 데이터를 활용하고 전문 CAD 및 검증 도구와 연계하는 것만으로도 충분한 가치를 만들 수 있습니다.
+                    </p>
+                    <p class="mb-4">
+                        이를 위해서는 PCB Library, 설계 규칙, 변경 이력, 검증 결과 등을 체계적으로 관리하는 것이 중요합니다.
+                    </p>
+                    <p class="mb-4">
+                        PCB 설계의 미래는 AI가 엔지니어를 대체하기보다 엔지니어와 AI, 전문 설계 도구가 협력하는 모습에 가까울 것입니다.
+                    </p>
+                    <p class="mb-4">
+                        <strong class="text-slate-50">AI가 설계자의 일하는 방식을 바꾸는 시대는 이미 시작되었습니다.</strong>
+                    </p>
+                </div>
+            </section>
+
+            <br>
+            <div class="mx-4 sm:mx-8  mt-20 pt-5 border-t border-slate-700 text-sm text-slate-400">
+                <h3 class="text-base font-semibold text-slate-300 mb-3">
+                    참고 자료 (References)
+                </h3>
+                <p id="ref-1" class="leading-relaxed scroll-mt-24 mb-3">
+                    [1] NIST, <em>Artificial Intelligence Risk Management Framework:
+                    Generative Artificial Intelligence Profile</em>,
+                    NIST AI 600-1, July 2024.
+                    <a href="https://doi.org/10.6028/NIST.AI.600-1"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-cyan-400 hover:underline break-all">
+                        NIST Publications
+                    </a>
+                </p>
+                <p id="ref-2" class="leading-relaxed scroll-mt-24 mb-3">
+                    [2] Cadence, <em>Cadence Introduces AuraStack AI Super Agent,
+                    the World’s First Agentic AI Platform for PCB and Advanced Packaging</em>,
+                    July 15, 2026.
+                    <a href="https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-Introduces-AuraStack-AI-Super-Agent-the-Worlds-First-Agentic-AI-Platform-for-PCB-and-Advanced-Packaging/default.aspx"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-cyan-400 hover:underline break-all">
+                        Cadence Newsroom
+                    </a>
+                </p>
+                <p id="ref-3" class="leading-relaxed scroll-mt-24 mb-3">
+                    [3] Siemens, <em>Siemens advances self-verifying agentic AI workflows
+                    for semiconductor and PCB design</em>,
+                    July 26, 2026.
+                    <a href="https://news.siemens.com/en-us/siemens-nvidia-dac-2026"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-cyan-400 hover:underline break-all">
+                        Siemens Newsroom
+                    </a>
+                </p>
+                <p id="ref-4" class="leading-relaxed scroll-mt-24">
+                    [4] Synopsys, <em>Synopsys Outlines Vision for Engineering the Future</em>,
+                    March 11, 2026.
+                    <a href="https://news.synopsys.com/2026-03-11-Synopsys-Outlines-Vision-for-Engineering-the-Future"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-cyan-400 hover:underline break-all">
+                        Synopsys Newsroom
+                    </a>
+                </p>
+            </div>     
+        </article>
+
+        
+        <!--
+        <div class="mt-16 p-6 rounded-2xl bg-techdark-900 border border-slate-800 flex justify-between items-center">
+            <div>
+                <h4 class="font-bold text-white text-sm">기술 자문 문의</h4>
+                <p class="text-xs text-slate-400 mt-1">전자 데이터 통합 관리나 EDA 환경 자문이 필요하신가요?</p>
+            </div>
+            <a href="../index.html" class="px-4 py-2 text-xs font-bold bg-neonBlue-500 text-white rounded-lg hover:bg-neonBlue-600 transition">
+                문의하기
+            </a>
+        </div>
+        -->
+    </main>
+
+</body>
+</html>
