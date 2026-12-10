@@ -1,5 +1,17 @@
 [
   {
+    "id": "post-0013",
+    "category": "기초지식",
+    "categoryColor": "text-neonBlue-400",
+    "title": "7. 회로BOM과 기구BOM은 어떻게 달라요?",
+    "summary": "제품을 개발할 떼 BOM을 혼자서 만들지 않습니다. 회로설계팀과 기구설계팀이 나뉘어 각자의 영역에 대한 BOM을 만들어 냅니다. 두 BOM을 엑셀로 펼쳐서 보면 언뜻 보면 비슷해 보이지만 설명하는 구조와 관점이 서로 다릅...",
+    "author": "홍중배",
+    "date": "2026.12.10",
+    "views": "1.2K",
+    "thumbnail": "posts/img-post-0013/ecad-mcad-bom-thumbnail.png",
+    "link": "posts/post-0013.html"
+  },
+  {
     "id": "post-0012",
     "category": "업계동향",
     "categoryColor": "text-amber-400",
