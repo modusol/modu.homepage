@@ -1,6 +1,18 @@
 [
   {
-    "id": "post-0014",
+    "id": "post-0014-2",
+    "category": "환경/프로세스",
+    "categoryColor": "text-green-400",
+    "title": "Altium, Allegro, Xpedition - 특징과 차이점은? (2/2)",
+    "summary": "PCB 설계에 사용되는 CAD 툴은 여러가지가 있습니다. 모두 회로도를 작성하고, PCB에 부품을 배치/연결하고, 설계 오류를 검사하며, PCB 제조에 필요한 데이터...",
+    "author": "홍중배",
+    "date": "2026.12.17",
+    "views": "1.2K",
+    "thumbnail": "posts/img-post-0014/designer-effort-thumbnail.png",
+    "link": "posts/post-0014-2.html"
+  },
+  {
+    "id": "post-0014-1",
     "category": "환경/프로세스",
     "categoryColor": "text-green-400",
     "title": "Altium, Allegro, Xpedition - 특징과 차이점은? (1/2)",
